@@ -124,7 +124,7 @@ export function Footer({ onSelectDivision, onStartProject }) {
                       rel="noopener noreferrer"
                       className="inline-block text-left text-sm text-[#A3FF12] transition-colors hover:underline"
                     >
-                      {item.name.replace('Destiny ', '')} ↗
+                      Merchandise ↗
                     </a>
                   ) : (
                     <motion.button

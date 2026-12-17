@@ -112,7 +112,7 @@ export function Navbar({ activeSection, onNavigate, onStartProject }) {
               whileTap={MICRO_INTERACTION.tapPress}
               className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium whitespace-nowrap text-[#A3FF12] transition-colors hover:text-[#b8ff47]"
             >
-              <span>Merch</span>
+              <span>Merchandise</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </motion.a>
           </nav>
@@ -221,7 +221,7 @@ export function Navbar({ activeSection, onNavigate, onStartProject }) {
                 transition={{ delay: 0.24, ...STANDARD_TRANSITION }}
                 className="flex min-h-[56px] items-baseline justify-between border-b border-white/[0.07] py-3 text-left text-[#A3FF12]"
               >
-                <span className="font-display text-2xl font-semibold">Merch Store</span>
+                <span className="font-display text-2xl font-semibold">Merchandise Store</span>
                 <span className="inline-flex items-center gap-1 font-mono text-xs">
                   NEW TAB <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>

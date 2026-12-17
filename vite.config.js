@@ -12,6 +12,21 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         merch: resolve(import.meta.dirname, 'merch.html'),
       },
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) return 'vendor-three';
+          if (id.includes('node_modules/framer-motion')) return 'vendor-motion';
+          if (
+            id.includes('node_modules/world-atlas') ||
+            id.includes('node_modules/topojson-client') ||
+            id.includes('node_modules/d3-geo')
+          ) {
+            return 'vendor-geo';
+          }
+          if (id.includes('node_modules/react')) return 'vendor-react';
+          return undefined;
+        },
+      },
     },
   },
 });

@@ -131,7 +131,7 @@ export function DivisionsExplorer({ activeDivisionId, onSelectDivision, onTalkTo
                       whileTap={MICRO_INTERACTION.tapPress}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A3FF12] transition-all hover:underline"
                     >
-                      Open Merch Store
+                      Open Merchandise Store
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </motion.a>
                   ) : (
@@ -181,7 +181,7 @@ export function DivisionsExplorer({ activeDivisionId, onSelectDivision, onTalkTo
                   whileTap={MICRO_INTERACTION.tapPress}
                   className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#A3FF12] px-6 py-2.5 text-xs font-semibold text-[#041518] transition-colors hover:bg-[#b8ff47]"
                 >
-                  Open Merch Store
+                  Open Merchandise Store
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </motion.a>
               ) : (

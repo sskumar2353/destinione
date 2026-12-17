@@ -1,16 +1,42 @@
-# React + Vite
+# Destinione — Destiny Communications
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Editorial, technology, and merchandise web application built with **React**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Three.js**.
 
-Currently, two official plugins are available:
+## Modular Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```text
+src/
+├── pages/
+│   ├── HomePage.jsx          # Main Destinione showcase & interactive ecosystem
+│   └── MerchPage.jsx         # Standalone Destiny Merch storefront (opens in new tab)
+├── components/
+│   ├── studio/               # Independent AI Studio tool tabs
+│   ├── modal/                # Independent 4-step Start a Project modal steps
+│   ├── merch/
+│   │   ├── previews/         # Independent product SVG mockups (T-shirt, Calendar, Gift Pack, etc.)
+│   │   └── checkout/         # Independent Bag, Address, Payment & Confirmation steps
+│   ├── HeroGlobe.jsx         # Interactive Three.js Earth globe with country borders
+│   └── ...                   # Navbar, HeroSection, DivisionsExplorer, WhyChooseSection, MissionSection, Footer
+└── data/
+    ├── siteData.js           # Brand meta, navigation, workflow & Why Destinione copy
+    ├── divisionsData.js      # All 6 Destiny Communications divisions
+    ├── aiStudioData.js       # AI Studio presets & translation samples
+    └── merchData.js          # Merchandise catalog, color swatches & pricing
+```
 
-## React Compiler
+## Local Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev      # Starts dev server (Home at / and Merch at /merch.html)
+npm run lint     # Runs oxlint across src/
+npm run build    # Builds multi-page bundle into dist/
+```
 
-## Expanding the Oxlint configuration
+## Deploying to Vercel via Git
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+1. Push the `destinione` project folder to your Git repository (GitHub / GitLab / Bitbucket).
+2. In the **Vercel Dashboard**, click **Add New → Project** and import your repository.
+3. If your repository root is the parent folder, set **Root Directory** to `destinione`; otherwise leave it at `.`.
+4. Vercel reads `vercel.json` automatically (`vite` framework, `npm run build`, `dist` output, and `/merch` → `/merch.html` rewrites).
+5. Click **Deploy**. Every subsequent `git push` automatically deploys previews and production updates.
