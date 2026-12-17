@@ -117,15 +117,26 @@ export function Footer({ onSelectDivision, onStartProject }) {
             <ul className="mt-3 grid grid-cols-2 gap-y-2.5 gap-x-4">
               {DIVISIONS_LIST.map((item) => (
                 <li key={item.id}>
-                  <motion.button
-                    type="button"
-                    whileHover={{ x: 2 }}
-                    whileTap={MICRO_INTERACTION.tapPress}
-                    onClick={() => onSelectDivision(item.id)}
-                    className="text-left text-sm text-slate-300 transition-colors hover:text-[#A3FF12]"
-                  >
-                    {item.name.replace('Destiny ', '')}
-                  </motion.button>
+                  {item.id === 'merch' ? (
+                    <a
+                      href="/merch.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block text-left text-sm text-[#A3FF12] transition-colors hover:underline"
+                    >
+                      {item.name.replace('Destiny ', '')} ↗
+                    </a>
+                  ) : (
+                    <motion.button
+                      type="button"
+                      whileHover={{ x: 2 }}
+                      whileTap={MICRO_INTERACTION.tapPress}
+                      onClick={() => onSelectDivision(item.id)}
+                      className="text-left text-sm text-slate-300 transition-colors hover:text-[#A3FF12]"
+                    >
+                      {item.name.replace('Destiny ', '')}
+                    </motion.button>
+                  )}
                 </li>
               ))}
             </ul>

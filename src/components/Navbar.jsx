@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, SITE_META } from '../data/destinioneData';
 import { MICRO_INTERACTION, STANDARD_TRANSITION } from '../lib/motion';
 import { BrandMark } from './BrandMark';
@@ -104,6 +104,17 @@ export function Navbar({ activeSection, onNavigate, onStartProject }) {
                 </motion.button>
               );
             })}
+            <motion.a
+              href="/merch.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -1 }}
+              whileTap={MICRO_INTERACTION.tapPress}
+              className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium whitespace-nowrap text-[#A3FF12] transition-colors hover:text-[#b8ff47]"
+            >
+              <span>Merch</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </motion.a>
           </nav>
 
           <div className="flex shrink-0 items-center gap-3">
@@ -201,6 +212,20 @@ export function Navbar({ activeSection, onNavigate, onStartProject }) {
                   </motion.button>
                 );
               })}
+              <motion.a
+                href="/merch.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.24, ...STANDARD_TRANSITION }}
+                className="flex min-h-[56px] items-baseline justify-between border-b border-white/[0.07] py-3 text-left text-[#A3FF12]"
+              >
+                <span className="font-display text-2xl font-semibold">Merch Store</span>
+                <span className="inline-flex items-center gap-1 font-mono text-xs">
+                  NEW TAB <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </motion.a>
             </nav>
 
             <motion.div

@@ -122,16 +122,30 @@ export function DivisionsExplorer({ activeDivisionId, onSelectDivision, onTalkTo
                   >
                     {isSelected ? 'Viewing Details Below' : 'Inspect Offerings'}
                   </motion.button>
-                  <motion.button
-                    type="button"
-                    whileHover={{ x: 2 }}
-                    whileTap={MICRO_INTERACTION.tapPress}
-                    onClick={() => onTalkToTeam(MODAL_MAP[division.id] || 'Media', division.name)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A3FF12] opacity-85 transition-all group-hover:opacity-100 hover:underline"
-                  >
-                    Talk to the Team
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </motion.button>
+                  {division.id === 'merch' ? (
+                    <motion.a
+                      href="/merch.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ x: 2 }}
+                      whileTap={MICRO_INTERACTION.tapPress}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A3FF12] transition-all hover:underline"
+                    >
+                      Open Merch Store
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </motion.a>
+                  ) : (
+                    <motion.button
+                      type="button"
+                      whileHover={{ x: 2 }}
+                      whileTap={MICRO_INTERACTION.tapPress}
+                      onClick={() => onTalkToTeam(MODAL_MAP[division.id] || 'Media', division.name)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A3FF12] opacity-85 transition-all group-hover:opacity-100 hover:underline"
+                    >
+                      Talk to the Team
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </motion.button>
+                  )}
                 </div>
               </motion.article>
             );
@@ -158,18 +172,32 @@ export function DivisionsExplorer({ activeDivisionId, onSelectDivision, onTalkTo
                   {activeDivision.name} — {activeDivision.headline}
                 </h3>
               </div>
-              <motion.button
-                type="button"
-                whileHover={MICRO_INTERACTION.hoverLift}
-                whileTap={MICRO_INTERACTION.tapPress}
-                onClick={() =>
-                  onTalkToTeam(MODAL_MAP[activeDivision.id] || 'Media', activeDivision.name)
-                }
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#A3FF12] px-6 py-2.5 text-xs font-semibold text-[#041518] transition-colors hover:bg-[#b8ff47]"
-              >
-                Talk to the Team
-                <ArrowRight className="h-3.5 w-3.5" />
-              </motion.button>
+              {activeDivision.id === 'merch' ? (
+                <motion.a
+                  href="/merch.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={MICRO_INTERACTION.hoverLift}
+                  whileTap={MICRO_INTERACTION.tapPress}
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#A3FF12] px-6 py-2.5 text-xs font-semibold text-[#041518] transition-colors hover:bg-[#b8ff47]"
+                >
+                  Open Merch Store
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </motion.a>
+              ) : (
+                <motion.button
+                  type="button"
+                  whileHover={MICRO_INTERACTION.hoverLift}
+                  whileTap={MICRO_INTERACTION.tapPress}
+                  onClick={() =>
+                    onTalkToTeam(MODAL_MAP[activeDivision.id] || 'Media', activeDivision.name)
+                  }
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#A3FF12] px-6 py-2.5 text-xs font-semibold text-[#041518] transition-colors hover:bg-[#b8ff47]"
+                >
+                  Talk to the Team
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </motion.button>
+              )}
             </div>
 
             <motion.div

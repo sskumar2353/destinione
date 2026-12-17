@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+:root {
+  --merch-bg: #faf7f2;
+  --merch-surface: #ffffff;
+  --merch-tint: #f3ede3;
+  --merch-ink: #1c1512;
+  --merch-muted: #6e6058;
+  --merch-border: #e6dccf;
+  --merch-terracotta: #e05a33;
+  --merch-terracotta-dark: #c54823;
+  --merch-gold: #c98a1a;
+  --merch-espresso: #261b17;
+  --merch-emerald: #059669;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--merch-bg);
+    color: var(--merch-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--merch-terracotta);
+    outline-offset: 2px;
+  }
+}
+
+.merch-dot-pattern {
+  background-color: var(--merch-bg);
+  background-image:
+    radial-gradient(circle at 85% 12%, rgba(224, 90, 51, 0.1), transparent 42%),
+    radial-gradient(circle at 12% 20%, rgba(201, 138, 26, 0.1), transparent 45%),
+    radial-gradient(rgba(28, 21, 18, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
